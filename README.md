@@ -1,6 +1,6 @@
-# NSE Equity Strategy Research
+# MWPL Ban Frequenters
 
-A long-only equity backtest on 15-minute bars for a fixed basket of 18 NSE stocks. The primary evaluation runs continuously from May 2025 through 9 December 2026, covering the out-of-sample and holdout windows.
+A long-only equity backtest on 15-minute bars for 18 NSE stocks selected for ownership structures that may make them more prone to recurring market-wide position limit (MWPL) bans. The primary evaluation runs continuously from May 2025 through 9 December 2026, covering the out-of-sample and holdout windows.
 
 ## Out-of-sample + holdout results
 
@@ -118,6 +118,8 @@ This test keeps amplitude 5 and the existing 10 bps allowance per side. Baseline
 The delay improved historical net returns in both periods and increased maximum drawdown in both. Next-open execution remains the baseline.
 
 ## Methodology and limitations
+
+The basket selection considered government lock-ups, market infrastructure institution (MII) ownership caps, and concentrated private holdings. The hypothesis is that these ownership structures can constrain tradable float and cause a given level of derivatives exposure to use more of a stock's MWPL. Ban entry depends on market-wide futures-equivalent open interest exceeding 95% of the applicable limit. This backtest measures strategy performance on the selected basket. Historical ban frequency and its contribution to returns remain untested. [NSE Clearing position limits](https://www.nseclearing.in/risk-management/equity-derivatives/position-limits)
 
 - **Execution.** The baseline uses amplitude 5. Signals use completed bars and fill at the next available bar's open. The simulator starts with INR 18 lakh, allocates INR 1 lakh per stock, and compounds within each stock using fractional sizing. Open positions are marked at the final close.
 - **Costs.** The 10 bps baseline allowance applies to each entry and exit, with 12 and 15 bps as stress scenarios. Fees use executed notional. The model does not simulate market impact, liquidity limits, or partial fills.
