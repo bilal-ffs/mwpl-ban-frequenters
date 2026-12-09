@@ -1,0 +1,5 @@
+/*
+!/.gitignore
+!/README.md
+!/split_data.py
+__pycache__/
