@@ -1,4 +1,4 @@
-# MWPL trading research
+# Can Frequenting the MWPL F&O Ban Hide an Edge?
 
 The project uses 15-minute NSE cash-equity OHLCV exports for the 18-stock MWPL basket. The split uses shared calendar dates in Asia/Kolkata for every stock. IREDA enters the dataset when its history starts.
 
