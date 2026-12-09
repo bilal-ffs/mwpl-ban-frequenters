@@ -18,6 +18,28 @@ The figures use amplitude 5 across all 18 stocks with a starting allocation of â
 
 Sharpe and Sortino use daily net portfolio returns, a zero risk-free rate and minimum acceptable return, and 252 sessions per year. Calmar divides calendar-time CAGR by maximum intraday drawdown. The combined run starts flat, uses in-sample bars for signal warmup, and carries positions across the March 2026 boundary. The holdout has been evaluated.
 
+### Metrics by period
+
+| Period | Cost per side | Net return | CAGR | Max drawdown | Sharpe | Sortino | Calmar | Profit factor | Closed trades |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| In sample | 10 bps | +128.08% | 64.21% | 6.55% | 3.26 | 5.52 | 9.81 | 1.62 | 2,353 |
+| In sample | 12 bps | +116.88% | 59.30% | 6.55% | 3.06 | 5.13 | 9.05 | 1.57 | 2,353 |
+| In sample | 15 bps | +101.10% | 52.23% | 6.56% | 2.76 | 4.56 | 7.96 | 1.49 | 2,353 |
+| Out of sample | 10 bps | +10.93% | 13.40% | 8.29% | 1.20 | 1.98 | 1.62 | 1.17 | 1,286 |
+| Out of sample | 12 bps | +7.80% | 9.53% | 8.87% | 0.88 | 1.43 | 1.07 | 1.12 | 1,286 |
+| Out of sample | 15 bps | +3.26% | 3.97% | 9.73% | 0.41 | 0.64 | 0.41 | 1.05 | 1,286 |
+| Holdout | 10 bps | +9.46% | 12.41% | 6.38% | 1.07 | 1.78 | 1.94 | 1.15 | 1,197 |
+| Holdout | 12 bps | +6.63% | 8.67% | 6.64% | 0.78 | 1.26 | 1.30 | 1.11 | 1,197 |
+| Holdout | 15 bps | +2.53% | 3.28% | 8.21% | 0.34 | 0.53 | 0.40 | 1.04 | 1,197 |
+| Out of sample + holdout | 10 bps | +22.53% | 13.50% | 8.96% | 1.19 | 1.96 | 1.51 | 1.17 | 2,491 |
+| Out of sample + holdout | 12 bps | +16.01% | 9.69% | 9.56% | 0.88 | 1.43 | 1.01 | 1.12 | 2,491 |
+| Out of sample + holdout | 15 bps | +6.86% | 4.22% | 12.31% | 0.42 | 0.67 | 0.34 | 1.05 | 2,491 |
+| Overall (all data) | 10 bps | +184.70% | 37.68% | 10.91% | 2.37 | 4.03 | 3.45 | 1.37 | 4,844 |
+| Overall (all data) | 12 bps | +156.21% | 33.31% | 11.49% | 2.13 | 3.59 | 2.90 | 1.32 | 4,844 |
+| Overall (all data) | 15 bps | +118.74% | 27.02% | 12.37% | 1.78 | 2.94 | 2.19 | 1.26 | 4,844 |
+
+The standalone out-of-sample and holdout runs start flat with fresh capital and use earlier bars for signal warmup. The combined and overall runs carry capital and positions across their internal boundaries. Overall spans September 2023 through December 2026.
+
 ### In sample Â· September 2023 to April 2025
 
 ![In-sample equity and drawdown across three fee scenarios](charts/in-sample-equity.png)
