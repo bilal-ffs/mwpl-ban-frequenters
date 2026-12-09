@@ -23,7 +23,9 @@ The benchmark uses TradingView's daily Nifty 500 price-index closes (`NSE:CNX500
 | Out of sample + holdout | Strategy | +23.11% | 7.83% | 1.22 |
 | Out of sample + holdout | Nifty 500 price index | +10.46% | 14.82% | 0.53 |
 
-![Strategy versus Nifty 500 price index, separately for both evaluation periods](charts/nifty500-price-benchmark.png)
+**Benchmark equity and drawdown.** The strategy finished ahead of the Nifty 500 price index in both periods, with a shallower daily-close drawdown.
+
+![Strategy and Nifty 500 equity and drawdown in both periods](charts/nifty500-price-benchmark.png)
 
 ## Performance
 
@@ -49,41 +51,53 @@ The benchmark uses TradingView's daily Nifty 500 price-index closes (`NSE:CNX500
 
 The standalone out-of-sample and holdout runs start flat with fresh capital and use earlier bars for signal warmup. The combined and overall runs carry capital and positions across their internal boundaries. Overall spans September 2023 through December 2026.
 
-<details>
-<summary>In sample · September 2023 to April 2025 charts</summary>
+### Out of sample + holdout · May 2025 to December 2026
 
-![In-sample equity and drawdown across three fee scenarios](charts/in-sample-equity.png)
-
-![In-sample calendar-year returns and risk metrics](charts/in-sample-comparison.png)
-
-![In-sample monthly net P&L heatmaps](charts/in-sample-monthly.png)
-
-![In-sample monthly percentage-return heatmaps](charts/in-sample-monthly-returns.png)
-
-The in-sample sensitivity test varies amplitude from 1 to 5 at each fee level. The later-period charts use the selected amplitude of 5.
-
-![In-sample sensitivity to amplitude and fees](charts/in-sample-sensitivity.png)
-
-![In-sample trade P&L, holding duration, and stock-level returns](charts/in-sample-diagnostics.png)
-
-</details>
-
-<details>
-<summary>Out of sample + holdout · May 2025 to December 2026 charts</summary>
+**Equity and drawdown.** At 15 bps per side, the portfolio gained 6.86% versus 22.53% at 10 bps, with deeper drawdowns.
 
 ![Combined evaluation equity and drawdown across three fee scenarios](charts/combined-equity.png)
 
+**Annual returns and risk metrics.** Both years are partial. The 2026 return falls to roughly 0.4% at 15 bps per side.
+
 ![Combined evaluation calendar-year returns and risk metrics](charts/combined-comparison.png)
+
+**Monthly net P&L.** Each cell shows the change in portfolio equity after fees, in thousands of rupees.
 
 ![Combined evaluation monthly net P&L heatmaps](charts/combined-monthly.png)
 
+**Monthly net returns.** Each cell expresses the monthly gain or loss as a percentage of equity at the start of the month.
+
 ![Combined evaluation monthly percentage-return heatmaps](charts/combined-monthly-returns.png)
 
-Trade diagnostics use 10 bps per side. The P&L and holding-duration distributions use closed trades, and duration includes overnight and weekend hours. Stock returns include any open positions marked at the final close.
+**Trade and stock diagnostics.** At 10 bps per side, median closed-trade holding time was 25.75 hours and 11 of 18 stocks finished positive.
 
 ![Combined evaluation trade P&L, holding duration, and stock-level returns](charts/combined-diagnostics.png)
 
-</details>
+### In sample · September 2023 to April 2025
+
+**Equity and drawdown.** The portfolio gained 128.08% at 10 bps per side and 101.10% at 15 bps.
+
+![In-sample equity and drawdown across three fee scenarios](charts/in-sample-equity.png)
+
+**Annual returns and risk metrics.** The bars compare fee scenarios by calendar year and show the impact on CAGR, Sharpe, Sortino, Calmar, drawdown, and profit factor. The first and last years are partial.
+
+![In-sample calendar-year returns and risk metrics](charts/in-sample-comparison.png)
+
+**Monthly net P&L.** The rupee heatmap shows each month's contribution to portfolio equity after fees.
+
+![In-sample monthly net P&L heatmaps](charts/in-sample-monthly.png)
+
+**Monthly net returns.** Returns are scaled by starting monthly equity to compare months as the portfolio grows.
+
+![In-sample monthly percentage-return heatmaps](charts/in-sample-monthly-returns.png)
+
+**Parameter sensitivity.** The in-sample sweep compares amplitudes 1–5 across all three fee levels. Amplitude 5 was carried forward.
+
+![In-sample sensitivity to amplitude and fees](charts/in-sample-sensitivity.png)
+
+**Trade and stock diagnostics.** At 10 bps per side, median closed-trade holding time was 28.5 hours and all 18 stocks finished positive.
+
+![In-sample trade P&L, holding duration, and stock-level returns](charts/in-sample-diagnostics.png)
 
 ## Robustness
 
@@ -100,7 +114,11 @@ The sequence test generates 2,000 day orderings per period and applies each orde
 
 BHEL, LAURUSLABS, and MCX generated 19.67 percentage points of the combined period's 22.53% net return. Excluding LAURUSLABS produced the lowest combined Sharpe, and excluding IEX produced the highest.
 
+**In-sample attribution and robustness.** Leave-one-out Sharpe ranged from 2.90 to 3.35. The observed drawdown was lower than the shuffled median.
+
 ![In-sample attribution, leave-one-out Sharpe, and return-order drawdown](charts/in-sample-robustness.png)
+
+**Combined-period attribution and robustness.** The top three stocks drove 87.31% of net P&L, and Sharpe stayed positive after every single-stock exclusion.
 
 ![Combined evaluation attribution, leave-one-out Sharpe, and return-order drawdown](charts/combined-robustness.png)
 
