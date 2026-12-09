@@ -157,4 +157,6 @@ The source files are 15-minute NSE cash-equity OHLCV exports from TradingView. S
 
 Run `python split_data.py` from the project root with the source CSVs in place and no existing `data/` directory. The tracked [splitter](split_data.py) requires Python 3.10 or later and writes one OHLCV CSV per stock per partition.
 
-The repository tracks the splitter, this report, and the chart PNGs. The local backtest and reporting scripts live under the Git-ignored `private/` directory. Source exports and generated datasets are also ignored. The tracked splitter reproduces the data partitions. Reproducing the strategy results requires the private runner and source data.
+The repository tracks the splitter, this report, the chart PNGs, and CI checks. The local backtest and reporting scripts live under the Git-ignored `private/` directory. Source exports and generated datasets are also ignored. The tracked splitter reproduces the data partitions. Reproducing the strategy results requires the private runner and source data.
+
+GitHub Actions runs the public checks on pushes and pull requests to `main`. Run the same checks locally with `python -m unittest discover -s tests -v`. The splitter tests use synthetic bars, and the README check verifies every embedded chart.

@@ -2,6 +2,14 @@
 !/.gitignore
 !/README.md
 !/split_data.py
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/ci.yml
+!/tests/
+/tests/*
+!/tests/test_project.py
 !/charts/
 /charts/*
 !/charts/in-sample-equity.png

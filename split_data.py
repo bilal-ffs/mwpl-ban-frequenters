@@ -56,7 +56,7 @@ def split_symbol(source, staged):
 
 def main():
     sources = {}
-    for source in ROOT.glob("NSE_*.csv"):
+    for source in ROOT.glob("NSE_*, 15.csv"):
         match = re.fullmatch(r"NSE_([A-Z0-9]+), 15\.csv", source.name)
         if not match:
             raise ValueError(f"Unexpected NSE export filename: {source.name}")
