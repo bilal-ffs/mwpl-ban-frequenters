@@ -1,22 +1,31 @@
 # NSE Equity Strategy Research
 
-The project uses 15-minute NSE cash-equity OHLCV exports for the 18-stock MWPL basket. The split uses shared calendar dates in Asia/Kolkata for every stock. IREDA enters the dataset when its history starts.
+A long-only equity backtest on 15-minute bars for a fixed basket of 18 NSE stocks. The primary evaluation runs continuously from May 2025 through 9 December 2026, covering the out-of-sample and holdout windows.
 
-| Partition | Inclusive dates | Purpose |
-| --- | --- | --- |
-| In sample | 1 September 2023 to 30 April 2025 | Develop and calibrate the strategy |
-| Out of sample | 1 May 2025 to 28 February 2026 | Evaluate the frozen strategy |
-| Holdout | 1 March 2026 onward | Reserve for final evaluation |
+## Out-of-sample + holdout results
 
-Run `python split_data.py` with the source CSVs in the project root. Python 3.10 or later is required. The script writes one OHLCV CSV per symbol in each subfolder of `data/`. Use an empty destination when regenerating a split. Original exports stay in place.
+At 10 bps per side, the strategy returned **+22.53% net**, with **8.96% maximum intraday drawdown**, **1.19 Sharpe**, and **2,491 closed trades**. At 15 bps per side, net return fell to **+6.86%** and drawdown rose to **12.31%**. BHEL, LAURUSLABS, and MCX accounted for **87.31%** of the period's net P&L.
 
-Git tracks the project documentation, splitter, and report images. Keep proprietary entry logic in `private/`. Source exports, split data, and local strategy files are ignored. Split files contain six fields, including the timestamp.
+## In-sample results
 
-## Backtest results
+From September 2023 through April 2025, the strategy returned **+128.08% net** at 10 bps per side, with **6.55% maximum intraday drawdown**, **3.26 Sharpe**, and **2,353 closed trades**. This was the period used to select the amplitude.
 
-The figures use amplitude 5 across all 18 stocks with a starting allocation of ₹18 lakh per period. Each scenario charges 10, 12, or 15 bps on entry and again on exit. Equity curves show session-close values, and the drawdown panels show each session's deepest intraday drawdown. Monthly P&L is the change in marked portfolio equity after fees.
+[Benchmark](#nifty-500-benchmark) | [Performance](#performance) | [Robustness](#robustness) | [Data and project files](#data-and-project-files)
 
-Sharpe and Sortino use daily net portfolio returns, a zero risk-free rate and minimum acceptable return, and 252 sessions per year. Calmar divides calendar-time CAGR by maximum intraday drawdown. The combined run starts flat, uses in-sample bars for signal warmup, and carries positions across the March 2026 boundary. The holdout has been evaluated.
+## Nifty 500 benchmark
+
+The benchmark uses TradingView's daily Nifty 500 price-index closes (`NSE:CNX500`). Index returns exclude dividends. The strategy uses amplitude 5, next-open fills, and 10 bps per side. Both curves start at 100 on the first matched session close, so the first session's P&L is excluded from this comparison. Drawdown and Sharpe use daily closes.
+
+| Period | Series | Net return | Daily-close max drawdown | Sharpe |
+| --- | --- | ---: | ---: | ---: |
+| In sample | Strategy | +128.08% | 6.34% | 3.26 |
+| In sample | Nifty 500 price index | +29.02% | 18.84% | 1.12 |
+| Out of sample + holdout | Strategy | +23.11% | 7.83% | 1.22 |
+| Out of sample + holdout | Nifty 500 price index | +10.46% | 14.82% | 0.53 |
+
+![Strategy versus Nifty 500 price index, separately for both evaluation periods](charts/nifty500-price-benchmark.png)
+
+## Performance
 
 ### Metrics by period
 
@@ -40,7 +49,8 @@ Sharpe and Sortino use daily net portfolio returns, a zero risk-free rate and mi
 
 The standalone out-of-sample and holdout runs start flat with fresh capital and use earlier bars for signal warmup. The combined and overall runs carry capital and positions across their internal boundaries. Overall spans September 2023 through December 2026.
 
-### In sample · September 2023 to April 2025
+<details>
+<summary>In sample · September 2023 to April 2025 charts</summary>
 
 ![In-sample equity and drawdown across three fee scenarios](charts/in-sample-equity.png)
 
@@ -56,7 +66,10 @@ The in-sample sensitivity test varies amplitude from 1 to 5 at each fee level. T
 
 ![In-sample trade P&L, holding duration, and stock-level returns](charts/in-sample-diagnostics.png)
 
-### Out of sample + holdout · May 2025 to December 2026
+</details>
+
+<details>
+<summary>Out of sample + holdout · May 2025 to December 2026 charts</summary>
 
 ![Combined evaluation equity and drawdown across three fee scenarios](charts/combined-equity.png)
 
@@ -69,6 +82,10 @@ The in-sample sensitivity test varies amplitude from 1 to 5 at each fee level. T
 Trade diagnostics use 10 bps per side. The P&L and holding-duration distributions use closed trades, and duration includes overnight and weekend hours. Stock returns include any open positions marked at the final close.
 
 ![Combined evaluation trade P&L, holding duration, and stock-level returns](charts/combined-diagnostics.png)
+
+</details>
+
+## Robustness
 
 ### Attribution and robustness
 
@@ -100,15 +117,24 @@ This test keeps amplitude 5 and the existing 10 bps allowance per side. Baseline
 
 The delay improved historical net returns in both periods and increased maximum drawdown in both. Next-open execution remains the baseline.
 
-### Nifty 500 benchmark
+## Methodology and limitations
 
-The benchmark uses TradingView's daily Nifty 500 price-index closes (`NSE:CNX500`). Index returns exclude dividends. The strategy uses amplitude 5, next-open fills, and 10 bps per side. Both curves start at 100 on the first matched session close, so the first session's P&L is excluded from this comparison. Drawdown and Sharpe use daily closes.
+- **Execution.** The baseline uses amplitude 5. Signals use completed bars and fill at the next available bar's open. The simulator starts with INR 18 lakh, allocates INR 1 lakh per stock, and compounds within each stock using fractional sizing. Open positions are marked at the final close.
+- **Costs.** The 10 bps baseline allowance applies to each entry and exit, with 12 and 15 bps as stress scenarios. Fees use executed notional. The model does not simulate market impact, liquidity limits, or partial fills.
+- **Evaluation.** Amplitude 5 was selected in sample. Amplitudes 3 and 4 were also examined on the out-of-sample window after selection. The holdout has since been evaluated, and the combined results reuse both periods. The basket is fixed, so the results apply to those 18 names.
+- **Risk metrics.** Sharpe and Sortino use daily net returns, a zero benchmark, and 252 sessions per year. Calmar divides calendar-time CAGR by maximum intraday drawdown. Benchmark and sequence-test drawdowns use session closes.
+- **Charts.** Equity curves use session-close marks. The main drawdown panels show each session's deepest intraday drawdown. Monthly P&L is the change in marked equity after fees. Holding duration includes overnight and weekend hours.
 
-| Period | Series | Net return | Daily-close max drawdown | Sharpe |
-| --- | --- | ---: | ---: | ---: |
-| In sample | Strategy | +128.08% | 6.34% | 3.26 |
-| In sample | Nifty 500 price index | +29.02% | 18.84% | 1.12 |
-| Out of sample + holdout | Strategy | +23.11% | 7.83% | 1.22 |
-| Out of sample + holdout | Nifty 500 price index | +10.46% | 14.82% | 0.53 |
+## Data and project files
 
-![Strategy versus Nifty 500 price index, separately for both evaluation periods](charts/nifty500-price-benchmark.png)
+The source files are 15-minute NSE cash-equity OHLCV exports from TradingView. Split dates use Asia/Kolkata time across the basket. IREDA enters the dataset when its history begins.
+
+| Partition | Inclusive dates | Purpose |
+| --- | --- | --- |
+| In sample | 1 September 2023 to 30 April 2025 | Develop and calibrate the strategy |
+| Out of sample | 1 May 2025 to 28 February 2026 | Evaluate the frozen strategy |
+| Holdout | 1 March to 9 December 2026 | Final evaluation |
+
+Run `python split_data.py` from the project root with the source CSVs in place and no existing `data/` directory. The tracked [splitter](split_data.py) requires Python 3.10 or later and writes one OHLCV CSV per stock per partition.
+
+The repository tracks the splitter, this report, and the chart PNGs. The local backtest and reporting scripts live under the Git-ignored `private/` directory. Source exports and generated datasets are also ignored. The tracked splitter reproduces the data partitions. Reproducing the strategy results requires the private runner and source data.
