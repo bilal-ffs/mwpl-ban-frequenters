@@ -39,7 +39,11 @@ def split_symbol(source, staged):
             writers[partition].writerow(FIELDS)
 
         for row in reader:
-            stamp = datetime.fromisoformat(row[columns["time"]])
+            timestamp = row[columns["time"]]
+            # Python 3.10 accepts a numeric UTC offset but rejects a trailing Z.
+            if timestamp.endswith("Z"):
+                timestamp = timestamp[:-1] + "+00:00"
+            stamp = datetime.fromisoformat(timestamp)
             if stamp.utcoffset() is None:
                 raise ValueError(f"{source.name}:{reader.line_num}: missing time zone")
             local_date = stamp.astimezone(IST).date()
