@@ -1,4 +1,4 @@
-# Can Frequenting the MWPL F&O Ban Hide an Edge?
+# NSE Equity Strategy Research
 
 The project uses 15-minute NSE cash-equity OHLCV exports for the 18-stock MWPL basket. The split uses shared calendar dates in Asia/Kolkata for every stock. IREDA enters the dataset when its history starts.
 
@@ -10,6 +10,6 @@ The project uses 15-minute NSE cash-equity OHLCV exports for the 18-stock MWPL b
 
 Run `python split_data.py` with the source CSVs in the project root. Python 3.10 or later is required. The script writes one OHLCV CSV per symbol in each subfolder of `data/`. Use an empty destination when regenerating a split. Original exports stay in place.
 
-Git tracks only the project documentation and splitter. Keep proprietary entry logic in `private/`. Source exports, generated data, and local strategy files are ignored. Split files contain six OHLCV fields, including the timestamp. The original TradingView indicator and signal columns remain in the source exports.
+Git tracks only the project documentation and splitter. Keep proprietary entry logic in `private/`. Source exports, generated data, and local strategy files are ignored. Split files contain six fields, including the timestamp.
 
 Use the in-sample partition for parameter selection. Freeze the strategy and evaluation settings before opening the out-of-sample partition. Keep the holdout out of exploratory analysis, tuning, and routine backtest runs.
