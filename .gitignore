@@ -10,4 +10,9 @@
 !/charts/combined-equity.png
 !/charts/combined-comparison.png
 !/charts/combined-monthly.png
+!/charts/in-sample-monthly-returns.png
+!/charts/combined-monthly-returns.png
+!/charts/in-sample-sensitivity.png
+!/charts/in-sample-diagnostics.png
+!/charts/combined-diagnostics.png
 __pycache__/

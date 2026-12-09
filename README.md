@@ -48,6 +48,14 @@ The standalone out-of-sample and holdout runs start flat with fresh capital and 
 
 ![In-sample monthly net P&L heatmaps](charts/in-sample-monthly.png)
 
+![In-sample monthly percentage-return heatmaps](charts/in-sample-monthly-returns.png)
+
+The in-sample sensitivity test varies amplitude from 1 to 5 at each fee level. The later-period charts use the selected amplitude of 5.
+
+![In-sample sensitivity to amplitude and fees](charts/in-sample-sensitivity.png)
+
+![In-sample trade P&L, holding duration, and stock-level returns](charts/in-sample-diagnostics.png)
+
 ### Out of sample + holdout · May 2025 to December 2026
 
 ![Combined evaluation equity and drawdown across three fee scenarios](charts/combined-equity.png)
@@ -55,3 +63,9 @@ The standalone out-of-sample and holdout runs start flat with fresh capital and 
 ![Combined evaluation calendar-year returns and risk metrics](charts/combined-comparison.png)
 
 ![Combined evaluation monthly net P&L heatmaps](charts/combined-monthly.png)
+
+![Combined evaluation monthly percentage-return heatmaps](charts/combined-monthly-returns.png)
+
+Trade diagnostics use 10 bps per side. The P&L and holding-duration distributions use closed trades, and duration includes overnight and weekend hours. Stock returns include any open positions marked at the final close.
+
+![Combined evaluation trade P&L, holding duration, and stock-level returns](charts/combined-diagnostics.png)
