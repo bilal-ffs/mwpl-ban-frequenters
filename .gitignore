@@ -15,4 +15,6 @@
 !/charts/in-sample-sensitivity.png
 !/charts/in-sample-diagnostics.png
 !/charts/combined-diagnostics.png
+!/charts/in-sample-robustness.png
+!/charts/combined-robustness.png
 __pycache__/

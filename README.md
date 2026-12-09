@@ -69,3 +69,20 @@ The in-sample sensitivity test varies amplitude from 1 to 5 at each fee level. T
 Trade diagnostics use 10 bps per side. The P&L and holding-duration distributions use closed trades, and duration includes overnight and weekend hours. Stock returns include any open positions marked at the final close.
 
 ![Combined evaluation trade P&L, holding duration, and stock-level returns](charts/combined-diagnostics.png)
+
+### Attribution and robustness
+
+These tests use amplitude 5 and 10 bps per side. Attribution expresses each stock's net P&L as percentage points of the starting portfolio. Leave-one-out Sharpe recalculates daily portfolio returns after removing one stock and its starting capital.
+
+The sequence test generates 2,000 day orderings per period and applies each ordering to all stock sleeves together. Each permutation preserves the returns observed together on a day and each sleeve's compounded terminal return. Shuffling breaks chronological dependence, so the resulting session-close drawdowns measure sensitivity to return order. The drawdown figures in the main metrics table use intraday observations.
+
+| Period | Top three share of net P&L | Full Sharpe | Leave-one-out Sharpe range | Observed session-close drawdown | Shuffled drawdown median / 95th percentile |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| In sample | 48.84% | 3.26 | 2.90–3.35 | 6.34% | 8.51% / 12.90% |
+| Out of sample + holdout | 87.31% | 1.19 | 0.90–1.32 | 7.83% | 8.96% / 13.75% |
+
+BHEL, LAURUSLABS, and MCX generated 19.67 percentage points of the combined period's 22.53% net return. Excluding LAURUSLABS produced the lowest combined Sharpe, and excluding IEX produced the highest.
+
+![In-sample attribution, leave-one-out Sharpe, and return-order drawdown](charts/in-sample-robustness.png)
+
+![Combined evaluation attribution, leave-one-out Sharpe, and return-order drawdown](charts/combined-robustness.png)
