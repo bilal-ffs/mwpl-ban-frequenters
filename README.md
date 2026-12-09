@@ -99,3 +99,16 @@ This test keeps amplitude 5 and the existing 10 bps allowance per side. Baseline
 | Out of sample + holdout | Second open | +23.62% | 9.33% | 1.25 | 1.17 | 2,490 |
 
 The delay improved historical net returns in both periods and increased maximum drawdown in both. Next-open execution remains the baseline.
+
+### Nifty 500 benchmark
+
+The benchmark uses TradingView's daily Nifty 500 price-index closes (`NSE:CNX500`). Index returns exclude dividends. The strategy uses amplitude 5, next-open fills, and 10 bps per side. Both curves start at 100 on the first matched session close, so the first session's P&L is excluded from this comparison. Drawdown and Sharpe use daily closes.
+
+| Period | Series | Net return | Daily-close max drawdown | Sharpe |
+| --- | --- | ---: | ---: | ---: |
+| In sample | Strategy | +128.08% | 6.34% | 3.26 |
+| In sample | Nifty 500 price index | +29.02% | 18.84% | 1.12 |
+| Out of sample + holdout | Strategy | +23.11% | 7.83% | 1.22 |
+| Out of sample + holdout | Nifty 500 price index | +10.46% | 14.82% | 0.53 |
+
+![Strategy versus Nifty 500 price index, separately for both evaluation periods](charts/nifty500-price-benchmark.png)
