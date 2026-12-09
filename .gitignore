@@ -2,4 +2,12 @@
 !/.gitignore
 !/README.md
 !/split_data.py
+!/charts/
+/charts/*
+!/charts/in-sample-equity.png
+!/charts/in-sample-comparison.png
+!/charts/in-sample-monthly.png
+!/charts/combined-equity.png
+!/charts/combined-comparison.png
+!/charts/combined-monthly.png
 __pycache__/
