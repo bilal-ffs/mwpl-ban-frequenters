@@ -86,3 +86,16 @@ BHEL, LAURUSLABS, and MCX generated 19.67 percentage points of the combined peri
 ![In-sample attribution, leave-one-out Sharpe, and return-order drawdown](charts/in-sample-robustness.png)
 
 ![Combined evaluation attribution, leave-one-out Sharpe, and return-order drawdown](charts/combined-robustness.png)
+
+### Execution delay stress
+
+This test keeps amplitude 5 and the existing 10 bps allowance per side. Baseline orders fill at the next bar's open. Delayed entry and exit orders fill at the second available bar's open after the signal, which can cross a session boundary.
+
+| Period | Fill after signal | Net return | Max drawdown | Sharpe | Profit factor | Closed trades |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| In sample | Next open | +128.08% | 6.55% | 3.26 | 1.62 | 2,353 |
+| In sample | Second open | +141.71% | 6.86% | 3.50 | 1.70 | 2,353 |
+| Out of sample + holdout | Next open | +22.53% | 8.96% | 1.19 | 1.17 | 2,491 |
+| Out of sample + holdout | Second open | +23.62% | 9.33% | 1.25 | 1.17 | 2,490 |
+
+The delay improved historical net returns in both periods and increased maximum drawdown in both. Next-open execution remains the baseline.
