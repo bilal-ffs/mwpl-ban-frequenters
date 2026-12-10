@@ -46,6 +46,16 @@ The same 18 stocks gained **53.38%** in 2024 under buy-and-hold, versus **63.58%
 
 The passive basket starts with equal allocations, buys each stock at its first available open in the window with a 10 bps entry charge, and holds to the final close. Both series use the same exported price data, with no separately credited dividends. The strategy carries its 2023 positions into 2024. The exposure-scaled series multiplies each passive daily return by the strategy's previous closing exposure. It assumes zero cash yield and omits the extra trading costs of adjusting that exposure daily.
 
+### What explains the strong 2024 result?
+
+**The selected stocks had a standout year.** In 2024, the passive basket gained **53.38%** while the Nifty 500 price index gained **15.16%**. The strategy gained **63.58%**, and 2024 contributed about **59%** of total in-sample net P&L. The strategy beat exposure-scaled passive ownership by **24.35 percentage points** that year. That comparison comes from the same period used for parameter selection.
+
+**The advantage narrowed in the later period.** Out of sample plus holdout, the return gap versus exposure-scaled passive fell to **0.62 percentage points**, and daily-close drawdown was nearly identical (**7.83% vs. 7.87%**). This comparison suggests that lower exposure explains much of the drawdown reduction relative to full buy-and-hold. The later results provide limited evidence that the trading rules added returns beyond that exposure difference. Ban frequency and its contribution to returns remain open research questions.
+
+**Return and drawdown at comparable exposure.** The large 2024 gaps narrow sharply in out-of-sample plus holdout.
+
+![Strategy and exposure-scaled passive return and drawdown in 2024 and out of sample plus holdout](charts/exposure-comparison.png)
+
 ## Performance
 
 ### Metrics by period

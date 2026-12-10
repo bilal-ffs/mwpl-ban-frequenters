@@ -27,4 +27,5 @@
 !/charts/combined-robustness.png
 !/charts/nifty500-price-benchmark.png
 !/charts/same-stock-benchmark.png
+!/charts/exposure-comparison.png
 __pycache__/
