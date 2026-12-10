@@ -27,6 +27,25 @@ The benchmark uses TradingView's daily Nifty 500 price-index closes (`NSE:CNX500
 
 ![Strategy and Nifty 500 equity and drawdown in both periods](charts/nifty500-price-benchmark.png)
 
+### Same-stock benchmark
+
+The same 18 stocks gained **53.38%** in 2024 under buy-and-hold, versus **63.58%** for the strategy and **15.16%** for the Nifty 500 price index. The basket itself had a strong year. In out-of-sample plus holdout, the strategy finished **0.62 percentage points** ahead of the exposure-scaled passive comparison, with similar daily-close drawdown.
+
+| Period | Series | Return | Daily-close max drawdown | Sharpe |
+| --- | --- | ---: | ---: | ---: |
+| 2024 | Strategy | +63.58% | 6.34% | 3.20 |
+| 2024 | Same-stock buy-and-hold | +53.38% | 13.59% | 1.62 |
+| 2024 | Exposure-scaled passive | +39.23% | 12.29% | 1.93 |
+| Out of sample + holdout | Strategy | +22.53% | 7.83% | 1.19 |
+| Out of sample + holdout | Same-stock buy-and-hold | +52.43% | 17.21% | 1.31 |
+| Out of sample + holdout | Exposure-scaled passive | +21.91% | 7.87% | 1.16 |
+
+**Equity and drawdown.** Compare the strategy with owning the same basket outright and with holding it at the strategy's prior-close invested fraction.
+
+![Same-stock passive and exposure-scaled benchmarks against the strategy in 2024 and out of sample plus holdout](charts/same-stock-benchmark.png)
+
+The passive basket starts with equal allocations, buys each stock at its first available open in the window with a 10 bps entry charge, and holds to the final close. Both series use the same exported price data, with no separately credited dividends. The strategy carries its 2023 positions into 2024. The exposure-scaled series multiplies each passive daily return by the strategy's previous closing exposure. It assumes zero cash yield and omits the extra trading costs of adjusting that exposure daily.
+
 ## Performance
 
 ### Metrics by period
