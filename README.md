@@ -56,6 +56,23 @@ The passive basket starts with equal allocations, buys each stock at its first a
 
 ![Strategy and exposure-scaled passive return and drawdown in 2024 and out of sample plus holdout](charts/exposure-comparison.png)
 
+### Regression alpha
+
+Alpha is the intercept from a daily regression of strategy returns after 10 bps per side on one benchmark at a time, using a zero cash rate. Multiply the daily intercept by 252 to annualize it. The 95% confidence intervals use Newey–West standard errors with five session lags. Returns are aligned close to close. The 2024 window is part of the in-sample period used for parameter selection.
+
+| Period | Benchmark | Daily beta | Annualized alpha | 95% confidence interval |
+| --- | --- | ---: | ---: | ---: |
+| In sample | Nifty 500 price index | 0.70 | +40.26% | +23.38% to +57.15% |
+| In sample | Same-stock buy-and-hold | 0.42 | +29.66% | +17.72% to +41.60% |
+| 2024 (in sample) | Nifty 500 price index | 0.73 | +40.05% | +18.11% to +61.98% |
+| 2024 (in sample) | Same-stock buy-and-hold | 0.45 | +29.53% | +14.56% to +44.49% |
+| Out of sample + holdout | Nifty 500 price index | 0.57 | +9.70% | −2.29% to +21.68% |
+| Out of sample + holdout | Same-stock buy-and-hold | 0.42 | +1.34% | −7.01% to +9.69% |
+
+**Later-period alpha was smaller against the same-stock benchmark, and both later-period intervals include zero.** This is consistent with the small advantage in the exposure-scaled comparison. The intervals do not account for parameter selection.
+
+![Annualized regression alpha and 95% confidence intervals against both benchmarks](charts/benchmark-alpha.png)
+
 ## Performance
 
 ### Metrics by period
